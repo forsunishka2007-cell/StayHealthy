@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StayHealthy — Інформаційний Портал</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand logo" href="#">Stay<span>Healthy</span></a>
+    <button class="navbar-toggler navbar-dark bg-dark" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav gap-3">
+        <li class="nav-item"><a class="nav-link nav-custom-link active" data-page="about">Про сайт</a></li>
+        <li class="nav-item"><a class="nav-link nav-custom-link" data-page="news">Новини</a></li>
+        <li class="nav-item"><a class="nav-link nav-custom-link" data-page="gallery">Галерея</a></li>
+        <li class="nav-item"><a class="nav-link nav-custom-link" data-page="contacts">Контакти</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container my-5">
+
+  <section id="page-about" class="page-section" style="display: block;">
+    <div id="portalCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+      <div class="carousel-inner rounded">
+        <div class="carousel-item active" style="background-image: url('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1000'); height: 350px; background-size: cover; background-position: center;">
+          <div class="carousel-caption d-none d-md-block slide-content">
+            <h2>Основи здорового життя</h2>
+            <p>Твій гід у світі збалансованого харчування та фітнесу</p>
+          </div>
+        </div>
+        <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1518481612222-68bbe828ecd1?q=80&w=1000'); height: 350px; background-size: cover; background-position: center;">
+          <div class="carousel-caption d-none d-md-block slide-content">
+            <h2>Сила та дисципліна</h2>
+            <p>Прогресуй щодня разом із нашими інтерактивними інструментами</p>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#portalCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#portalCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+
+    <div class="form-card mb-5">
+      <div class="form-section-title"><div class="icon">①</div>Особисті дані</div>
+      <div class="row g-4 mb-4">
+        <div class="col-md-3 field">
+          <label>Стать</label>
+          <div class="d-flex gap-2">
+            <button class="gender-btn active w-50" id="btn-male" data-gender="male">♂ Чл.</button>
+            <button class="gender-btn w-50" id="btn-female" data-gender="female">♀ Жн.</button>
+          </div>
+        </div>
+        <div class="col-md-3 field">
+          <label>Вік (років)</label>
+          <input type="number" id="age" class="form-control" placeholder="25" min="14" max="90" />
+          <div class="invalid-feedback" style="color: var(--accent-red); font-size: 0.75rem; margin-top: 5px; display: none;">
+            Вкажіть вік від 14 до 90 років.
+          </div>
+        </div>
+        <div class="col-md-3 field">
+          <label>Зріст (см)</label>
+          <input type="number" id="height" class="form-control" placeholder="175" min="120" max="220" />
+          <div class="invalid-feedback" style="color: var(--accent-red); font-size: 0.75rem; margin-top: 5px; display: none;">
+            Вкажіть зріст від 120 до 220 см.
+          </div>
+        </div>
+        <div class="col-md-3 field">
+          <label>Вага (кг)</label>
+          <input type="number" id="weight" class="form-control" placeholder="70" min="40" max="200" />
+          <div class="invalid-feedback" style="color: var(--accent-red); font-size: 0.75rem; margin-top: 5px; display: none;">
+            Вкажіть вагу від 40 до 200 кг.
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section-title"><div class="icon">②</div>Рівень активності</div>
+      <div class="mb-4">
+        <select id="activity" class="form-select">
+          <option value="1.2">🪑 Сидячий спосіб життя (без тренувань)</option>
+          <option value="1.375">🚶 Низька активність (1–3 тренування на тиждень)</option>
+          <option value="1.55" selected>🏃 Помірна активність (3–5 тренувань)</option>
+          <option value="1.725">🏋️ Висока активність (6–7 тренувань)</option>
+          <option value="1.9">⚡ Дуже висока активність (спортсмен, важка праця)</option>
+        </select>
+      </div>
+
+      <div class="form-section-title"><div class="icon">③</div>Ціль харчування</div>
+      <div class="row g-3 mb-4 text-center">
+        <div class="col-md-4"><div class="goal-card lose active" data-goal="lose"><h4>Схуднення</h4><p class="m-0">-15% калорій</p></div></div>
+        <div class="col-md-4"><div class="goal-card maintain" data-goal="maintain"><h4>Підтримка</h4><p class="m-0">норма</p></div></div>
+        <div class="col-md-4"><div class="goal-card gain" data-goal="gain"><h4>Набір маси</h4><p class="m-0">+15% калорій</p></div></div>
+      </div>
+      
+      <div class="error-msg alert alert-danger" id="error-msg" style="display:none;">⚠️ Будь ласка, заповніть усі поля коректно.</div>
+      <button class="btn-generate w-100" id="btn-submit">✦ Згенерувати план харчування</button>
+    </div>
+
+    <div id="results" style="display:none;">
+      <h2 class="h3 mb-4">Ваш індивідуальний план на день</h2>
+      <div class="calorie-summary row text-center g-3 mb-4 mx-0" id="calorie-summary"></div>
+      <div class="row g-3" id="meals-grid"></div>
+      <div class="total-card text-center mt-4" id="total-card"></div>
+    </div>
+  </section>
+
+  <section id="page-news" class="page-section" style="display:none;">
+    <h2 class="mb-4 text-uppercase">Останні новини порталу</h2>
+    <div class="row g-4" id="portal-news-grid"></div>
+  </section>
+
+  <section id="page-single-news" class="page-section" style="display:none;">
+    <button class="btn btn-sm btn-outline-light mb-4" id="btn-back-to-news">← Назад до всіх новин</button>
+    <div class="form-card p-5">
+      <div class="text-white-50 small mb-2" id="opened-news-date"></div>
+      <h2 class="mb-4" id="opened-news-title" style="color:var(--accent-red); font-family:'Playfair Display', serif;"></h2>
+      <hr style="border-color:var(--border);" />
+      <div class="text-white-50 lh-lg" id="opened-news-content" style="font-size:1.05rem;"></div>
+    </div>
+  </section>
+
+  <section id="page-gallery" class="page-section" style="display:none;">
+    <h2 class="mb-4 text-uppercase">Галерея картинок</h2>
+    <div class="row g-3" id="portal-gallery-grid"></div>
+  </section>
+
+  <section id="page-contacts" class="page-section" style="display:none;">
+    <h2 class="mb-4 text-uppercase">Контакти та локація</h2>
+    <div class="row g-4">
+      <div class="col-md-5">
+        <form class="form-card h-100 p-4" id="feedback-form" novalidate>
+          <h4 class="mb-3" style="color:var(--accent-red); font-size: 1.1rem; font-weight: 700; text-transform: uppercase;">Зворотний зв'язок</h4>
+          
+          <div class="mb-3 field">
+            <label>Ваше ім'я</label>
+            <input type="text" class="form-control" id="contact-name" placeholder="Іван" required />
+            <div class="invalid-feedback" style="color: var(--accent-red); font-size: 0.75rem; margin-top: 5px; display: none;">
+              Будь ласка, вкажіть ваше ім'я.
+            </div>
+          </div>
+          
+          <div class="mb-3 field">
+            <label>Email</label>
+            <input type="email" class="form-control" id="contact-email" placeholder="example@mail.com" required />
+            <div class="invalid-feedback" style="color: var(--accent-red); font-size: 0.75rem; margin-top: 5px; display: none;">
+              Введіть коректну адресу електронної пошти.
+            </div>
+          </div>
+
+          <div class="mb-3 field">
+            <label>Повідомлення</label>
+            <textarea class="form-control" id="contact-message" rows="3" placeholder="Ваше запитання..." required></textarea>
+            <div class="invalid-feedback" style="color: var(--accent-red); font-size: 0.75rem; margin-top: 5px; display: none;">
+              Напишіть текст вашого повідомлення.
+            </div>
+          </div>
+          
+          <div class="alert alert-success mt-3" id="form-success" style="display: none; background: rgba(85, 230, 193, 0.1); border-color: #55e6c1; color: #55e6c1; font-size: 0.9rem;">
+            ✓ Повідомлення успішно відправлено!
+          </div>
+
+          <button type="submit" class="btn-generate w-100 mt-2 py-2">Надіслати</button>
+        </form>
+      </div>
+      
+      <div class="col-md-7">
+  <div class="ratio ratio-16x9 h-100 rounded overflow-hidden border border-secondary" style="min-height: 350px;">
+    <iframe 
+      src="https://maps.google.com/maps?q=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D1%81%D1%8C%D0%BA%D0%B0%20%D0%BF%D0%BE%D0%BB%D1%96%D1%82%D0%B5%D1%85%D0%BD%D1%96%D0%BA%D0%B0&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+      style="width: 100%; height: 100%; border: 0;" 
+      allowfullscreen="" 
+      loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</div>
+  </section>
+
+</div>
+
+<footer class="mt-5 py-4 text-center">
+  <div class="container">
+    <p class="m-0">© 2026 StayHealthy Портал. Всі права захищені. Виконано в рамках РГР з Веб-програмування.</p>
+  </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="./scripts.js"></script>
+</body>
+</html>
